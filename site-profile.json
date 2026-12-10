@@ -1,0 +1,11 @@
+{
+  "name": "Shekina's Environmental Science Reflections",
+  "type": "portfolio/blog",
+  "purpose": "Weekly Environmental Science reflections E-portfolio",
+  "audience": "Classmates, teacher, self",
+  "theme": "Hello Kitty pastel blue with environmental green accents",
+  "ownerEmails": ["shekinahleid@gmail.com", "shekishekileilei@gmail.com"],
+  "features": ["reflections", "comments", "reactions", "visitor tracking", "file uploads", "tags", "export PDF", "delete reflection"],
+  "stack": "Vanilla HTML/CSS/JS + Supabase",
+  "hosting": "GitHub Pages / Netlify / Vercel"
+}

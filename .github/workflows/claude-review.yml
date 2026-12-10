@@ -1,0 +1,25 @@
+name: AI team review
+on:
+  pull_request:
+    types: [opened, synchronize]
+  issue_comment:
+    types: [created]          # comment "@claude fix this" on a PR/issue
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+jobs:
+  claude:
+    if: github.event_name == 'pull_request' || contains(github.event.comment.body, '@claude')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Review this change using the team roles in .claude/agents (security-reviewer, qa-tester,
+            frontend-dev). Check RLS policies, XSS, and that tests cover new behaviour.
+            Leave concise inline comments and one summary. Do not merge.

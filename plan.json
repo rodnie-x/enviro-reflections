@@ -1,0 +1,16 @@
+{
+  "size": "large",
+  "pages": ["index.html"],
+  "sections": ["loader", "authModal", "topbar", "ownerPanel", "reflections", "footer"],
+  "features": [
+    {"name": "auth", "how": "Supabase anonymous auth for guests, password auth for owners, is_owner() RPC"},
+    {"name": "reflections", "how": "CRUD via Supabase, RLS owner-only write"},
+    {"name": "comments", "how": "Insert by signed-in users, delete by author or owner"},
+    {"name": "reactions", "how": "One per user per emoji, toggleable"},
+    {"name": "visitors", "how": "Insert on login, read by owners only"},
+    {"name": "uploads", "how": "Supabase Storage public bucket, owner-only upload"},
+    {"name": "tags", "how": "Comma-separated text column, parsed client-side"},
+    {"name": "exportPDF", "how": "window.print with print CSS"}
+  ],
+  "outsideServices": ["Supabase (DB, Auth, Storage)"]
+}

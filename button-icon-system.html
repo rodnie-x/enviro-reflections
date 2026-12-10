@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Button & Icon System — Demo</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f6f3ec;
+    --moss: #4a6b3a;
+    --moss-dark: #3a5429;
+    --accent: #4a6b3a;
+    --border: #c9c2b4;
+    --r-sm: 2px;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 20px;
+    border-radius: var(--r-sm);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .btn:active { transform: none; }
+
+  /* Primary */
+  .btn-primary {
+    background: var(--moss);
+    color: var(--paper);
+    border-color: var(--moss);
+  }
+  .btn-primary:hover {
+    background: var(--moss-dark);
+    border-color: var(--moss-dark);
+    transform: translateY(-1px);
+  }
+
+  /* Ghost / secondary */
+  .btn-ghost {
+    border-color: var(--border);
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    background: rgba(74,107,58,.06);
+    border-color: var(--moss);
+    transform: translateY(-1px);
+  }
+
+  /* Text link */
+  .btn-text {
+    border: none;
+    padding: 12px 4px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .btn-text:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Icon-only (allowed: theme toggle, back-to-top, mobile close) */
+  .btn-icon {
+    padding: 12px;
+    min-width: 44px;
+    position: relative;
+  }
+  .btn-icon:hover { transform: translateY(-1px); }
+  .btn-icon .tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4px 8px;
+    border-radius: var(--r-sm);
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s;
+    margin-bottom: 6px;
+  }
+  .btn-icon:hover .tooltip,
+  .btn-icon:focus .tooltip { opacity: 1; }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .btn-icon { transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+    .btn-primary:hover, .btn-ghost:hover, .btn-icon:hover { transform: none; }
+  }
+
+  /* Icons */
+  .icon { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* File type chips */
+  .chip-file {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    background: var(--paper);
+    color: var(--ink);
+    letter-spacing: 0.5px;
+  }
+
+  /* Layout demo */
+  .demo { max-width: 960px; margin: 0 auto; padding: 24px; }
+  .demo-section { margin-bottom: 40px; }
+  .demo-section h2 { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted, #888); margin-bottom: 12px; }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+
+  /* Header demo */
+  .header-demo {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    background: var(--paper);
+    margin-bottom: 24px;
+  }
+  .wordmark { font-weight: 700; font-size: 16px; }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+
+  /* Progress ring button */
+  .progress-ring-btn {
+    position: relative;
+    width: 44px; height: 44px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .progress-ring-btn svg { width: 32px; height: 32px; }
+  .progress-ring-btn .ring-bg { fill: none; stroke: var(--border); stroke-width: 2; }
+  .progress-ring-btn .ring-fg { fill: none; stroke: var(--moss); stroke-width: 2; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .progress-popover {
+    position: absolute; top: 100%; right: 0; margin-top: 8px;
+    background: var(--paper); border: 1px solid var(--border); border-radius: var(--r-sm);
+    padding: 12px; min-width: 200px; display: none; z-index: 10;
+  }
+  .progress-popover.open { display: block; }
+  .progress-popover ul { list-style: none; padding: 0; margin: 0; }
+  .progress-popover li { padding: 4px 0; font-size: 13px; display: flex; justify-content: space-between; }
+  .progress-popover li .weight { color: #888; font-size: 11px; }
+
+  /* Mobile menu panel */
+  .menu-panel {
+    border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; margin-top: 8px; display: none;
+  }
+  .menu-panel.open { display: block; }
+  .menu-panel a { display: block; padding: 8px 4px; text-decoration: none; border-bottom: 1px solid var(--border); }
+  .menu-panel a:last-child { border-bottom: none; }
+  .menu-panel a:hover { color: var(--moss); }
+
+  /* Empty state */
+  .empty-state { color: #888; font-style: italic; font-size: 13px; padding: 12px; border: 1px dashed var(--border); border-radius: var(--r-sm); }
+
+  /* Outputs list */
+  .outputs-list { list-style: none; padding: 0; margin: 0; }
+  .outputs-list li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .outputs-list li:last-child { border-bottom: none; }
+
+  /* Back to top */
+  .back-to-top {
+    position: fixed; bottom: 24px; right: 24px;
+    width: 44px; height: 44px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    background: var(--paper);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s;
+  }
+  .back-to-top.visible { opacity: 1; pointer-events: auto; }
+</style>
+</head>
+<body>
+
+<!-- SVG icon defs (inlined) -->
+<svg style="display:none">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></symbol>
+</svg>
+
+<div class="demo">
+  <h1 style="font-size:28px;margin-bottom:4px">Button & Icon System</h1>
+  <p style="color:#666;margin-top:0">Part A+ — demo of all components, states and placements.</p>
+
+  <!-- Header -->
+  <div class="demo-section">
+    <h2>Header</h2>
+    <div class="header-demo">
+      <span class="wordmark">Shekinah</span>
+      <div class="header-actions">
+        <!-- Progress ring button -->
+        <button class="progress-ring-btn" id="progressBtn" aria-expanded="false" aria-controls="progressPopover" aria-label="Progress checklist">
+          <svg viewBox="0 0 36 36">
+            <circle class="ring-bg" cx="18" cy="18" r="14"/>
+            <circle class="ring-fg" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="52.78"/>
+          </svg>
+          <div class="progress-popover" id="progressPopover">
+            <ul>
+              <li><span>Cover</span><span class="weight">20%</span></li>
+              <li><span>Units</span><span class="weight">30%</span></li>
+              <li><span>Gallery</span><span class="weight">20%</span></li>
+              <li><span>Reflection</span><span class="weight">30%</span></li>
+            </ul>
+          </div>
+        </button>
+        <!-- Theme toggle (icon-only, allowed) -->
+        <button class="btn btn-icon" aria-label="Toggle theme">
+          <svg class="icon"><use href="#i-sun"/></svg>
+          <span class="tooltip">Toggle theme</span>
+        </button>
+        <!-- Mobile menu button (icon-only, allowed) -->
+        <button class="btn btn-icon" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+          <svg class="icon"><use href="#i-menu"/></svg>
+          <span class="tooltip">Menu</span>
+        </button>
+      </div>
+    </div>
+    <div class="menu-panel" id="menuPanel">
+      <a href="#">Cover</a>
+      <a href="#">Units</a>
+      <a href="#">Gallery</a>
+      <a href="#">Reflection</a>
+    </div>
+  </div>
+
+  <!-- Button types -->
+  <div class="demo-section">
+    <h2>Button types</h2>
+    <div class="demo-row">
+      <button class="btn btn-primary">Browse my work</button>
+      <button class="btn btn-ghost">Menu</button>
+      <a class="btn btn-text" href="#">View file</a>
+    </div>
+    <div class="demo-row">
+      <button class="btn btn-ghost">
+        <svg class="icon"><use href="#i-printer"/></svg>
+        Print / save as PDF
+      </button>
+      <button class="btn btn-text">
+        <svg class="icon"><use href="#i-external"/></svg>
+        External link
+      </button>
+    </div>
+  </div>
+
+  <!-- Icon-only (allowed places) -->
+  <div class="demo-section">
+    <h2>Icon-only (3 allowed places)</h2>
+    <div class="demo-row">
+      <button class="btn btn-icon" aria-label="Toggle theme">
+        <svg class="icon"><use href="#i-sun"/></svg>
+        <span class="tooltip">Toggle theme</span>
+      </button>
+      <button class="btn btn-icon" aria-label="Back to top">
+        <svg class="icon"><use href="#i-arrow-up"/></svg>
+        <span class="tooltip">Back to top</span>
+      </button>
+      <button class="btn btn-icon" aria-label="Close">
+        <svg class="icon"><use href="#i-close"/></svg>
+        <span class="tooltip">Close</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- File type chips -->
+  <div class="demo-section">
+    <h2>File type chips (not icons)</h2>
+    <div class="demo-row">
+      <span class="chip-file">PDF</span>
+      <span class="chip-file">DOCX</span>
+      <span class="chip-file">JPG</span>
+      <span class="chip-file">PNG</span>
+    </div>
+    <ul class="outputs-list">
+      <li><span class="chip-file">PDF</span> <span>Lab report 01</span> <a class="btn btn-text" href="#">View file <svg class="icon"><use href="#i-external"/></svg></a></li>
+      <li><span class="chip-file">DOCX</span> <span>Reflection essay</span> <a class="btn btn-text" href="#">View file <svg class="icon"><use href="#i-external"/></svg></a></li>
+    </ul>
+  </div>
+
+  <!-- Empty state -->
+  <div class="demo-section">
+    <h2>Empty-state slot</h2>
+    <div class="empty-state">⬜ Add: your lab report PDF here</div>
+  </div>
+
+  <!-- Index rail / chips -->
+  <div class="demo-section">
+    <h2>Index rail (desktop) / chips (mobile)</h2>
+    <div class="demo-row">
+      <a class="btn btn-text" href="#" aria-current="page">Cover</a>
+      <a class="btn btn-text" href="#">Units</a>
+      <a class="btn btn-text" href="#">Gallery</a>
+      <a class="btn btn-text" href="#">Reflection</a>
+    </div>
+  </div>
+</div>
+
+<!-- Back to top (icon-only, allowed) -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg class="icon"><use href="#i-arrow-up"/></svg>
+  <span class="tooltip">Back to top</span>
+</button>
+
+<script>
+  // Progress popover toggle
+  const progressBtn = document.getElementById('progressBtn');
+  const progressPopover = document.getElementById('progressPopover');
+  progressBtn.addEventListener('click', () => {
+    const open = progressPopover.classList.toggle('open');
+    progressBtn.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      progressPopover.classList.remove('open');
+      progressBtn.setAttribute('aria-expanded', 'false');
+      menuPanel.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const menuPanel = document.getElementById('menuPanel');
+  menuBtn.addEventListener('click', () => {
+    const open = menuPanel.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.innerHTML = open
+      ? '<svg class="icon"><use href="#i-close"/></svg><span class="tooltip">Close</span>'
+      : '<svg class="icon"><use href="#i-menu"/></svg><span class="tooltip">Menu</span>';
+  });
+
+  // Back to top visibility
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > window.innerHeight);
+  });
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.env
+HANDOFF.md
+CLAUDE_CONTEXT.txt

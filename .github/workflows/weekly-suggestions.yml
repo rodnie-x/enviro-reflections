@@ -1,0 +1,20 @@
+name: Weekly improvement suggestions
+on:
+  schedule: [{ cron: '0 1 * * 1' }]   # Mondays
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+jobs:
+  suggest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Act as the architect agent in .claude/agents. Audit the repo (security, UX, performance,
+            accessibility, test gaps). Open ONE GitHub issue titled "Weekly suggestions" with the top 5
+            prioritised improvements, each with effort (S/M/L) and a suggested approach.
